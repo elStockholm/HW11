@@ -16,7 +16,10 @@ namespace HW11
             DeveloperOrganizationAttribute info = (DeveloperOrganizationAttribute)
                 Attribute.GetCustomAttribute(typeof(Zdanie), typeof(DeveloperOrganizationAttribute));
             Console.WriteLine($"Разработчик: {info.Name}");
-            Console.WriteLine($"Организация: {info.Organization}");
+            if (!string.IsNullOrEmpty(info.Organization))
+            {
+                Console.WriteLine($"Организация: {info.Organization}");
+            }
         }
     }
 }
