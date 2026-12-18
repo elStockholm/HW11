@@ -8,7 +8,7 @@ namespace HW11
         public string Name { get; }
         public string Organization { get; }
 
-        public DeveloperOrganizationAttribute(string name, string organization = null)
+        public DeveloperOrganizationAttribute(string name, string organization)
         {
             Name = name;
             Organization = organization;
