@@ -22,11 +22,11 @@ namespace HW11
 
         internal Zdanie(int hight, int floors, int kv, int padik)
         {
-            Num = GenerateNum();
-            Hight = hight;
-            Floors = floors;
-            Kv = kv;
-            Padik = padik;
+            this.Num = GenerateNum();
+            this.Hight = hight;
+            this.Floors = floors;
+            this.Kv = kv;
+            this.Padik = padik;
         }
 
         public void DisplayInfo()
