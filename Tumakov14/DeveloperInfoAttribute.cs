@@ -10,7 +10,7 @@ namespace HW11
 
         public DeveloperInfoAttribute(string name)
         {
-            Name = name;
+            this.Name = name;
         }
     }
 }
