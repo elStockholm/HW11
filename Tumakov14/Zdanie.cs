@@ -2,7 +2,7 @@
 
 namespace HW11
 {
-    [DeveloperOrganization("elStockholm", "Учебная группа 09-621")]
+    [DeveloperOrganization("Александр Москвин", "Учебная группа 09-621")]
     public class Zdanie
     {
         private static int genNum = 1;
