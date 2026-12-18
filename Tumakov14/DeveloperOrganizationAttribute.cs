@@ -10,8 +10,8 @@ namespace HW11
 
         public DeveloperOrganizationAttribute(string name, string organization)
         {
-            Name = name;
-            Organization = organization;
+            this.Name = name;
+            this.Organization = organization;
         }
     }
 }

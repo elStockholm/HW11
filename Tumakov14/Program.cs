@@ -4,19 +4,27 @@ namespace HW11
 {
     internal class Program
     {
-        // Домашнее задание 14.1 Создать пользовательский атрибут для класса из домашнего задания 13.1. Атрибут
-        // позволяет хранить в метаданных класса имя разработчика и название организации. Протестировать.
+        //Домашнее задание 14.1 Создать пользовательский атрибут для класса из домашнего задания 13.1. Атрибут
+        //позволяет хранить в метаданных класса имя разработчика и название организации. Протестировать.
         static void Main()
         {
             Console.WriteLine("Домашнее задание 14.1. Атрибут разработчика здания.");
 
-            Zdanie building = new Zdanie(18, 6, 24, 3);
-            Console.WriteLine($"Здание №{building.Num}");
+            Zdanie first = new Zdanie(15, 5, 20);
+            Zdanie second = new Zdanie(27, 9, 72, 2);
 
-            DeveloperOrganizationAttribute info = (DeveloperOrganizationAttribute)
+            Console.WriteLine("Первое здание:");
+            first.DisplayInfo();
+            Console.WriteLine();
+            Console.WriteLine("Второе здание:");
+            second.DisplayInfo();
+
+            Console.WriteLine();
+            Console.WriteLine("Информация о классе здания:");
+            DeveloperOrganizationAttribute attribute = (DeveloperOrganizationAttribute)
                 Attribute.GetCustomAttribute(typeof(Zdanie), typeof(DeveloperOrganizationAttribute));
-            Console.WriteLine($"Разработчик: {info.Name}");
-            Console.WriteLine($"Организация: {info.Organization}");
+            Console.WriteLine($"Разработчик: {attribute.Name}");
+            Console.WriteLine($"Организация: {attribute.Organization}");
         }
     }
 }
