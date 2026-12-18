@@ -4,30 +4,36 @@ namespace HW11
 {
     internal class Program
     {
-        // Домашнее задание 13.2 Создать класс для нескольких зданий. Поле класса – массив на 10 зданий. В
-        // классе создать индексатор, возвращающий здание по его номеру.
+        //Домашнее задание 13.2 Создать класс для нескольких зданий. Поле класса – массив на 10 зданий. В
+        //классе создать индексатор, возвращающий здание по его номеру.
         static void Main()
         {
             Console.WriteLine("Домашнее задание 13.2. Поиск здания по номеру.");
 
-            Buildings collection = new Buildings();
+            Buildings buildings = new Buildings();
             Zdanie first = new Zdanie(15, 5, 20);
             Zdanie second = new Zdanie(27, 9, 72, 2);
+            buildings.Add(first);
+            buildings.Add(second);
 
-            collection.Add(first);
-            collection.Add(second);
-
-            Zdanie found = collection[second.Num];
-            Console.WriteLine($"Найдено здание №{found.Num}, этажей: {found.Floors}");
-            Console.WriteLine($"Здание №100 отсутствует: {collection[100] == null}");
-            Console.WriteLine($"Можно добавить то же здание ещё раз: {collection.Add(first)}");
-
-            for (int i = 0; i < 8; i++)
+            Console.WriteLine($"В списке есть здания №{first.Num} и №{second.Num}.");
+            Console.Write("Введите номер здания, чтобы посмотреть информацию: ");
+            int number;
+            if (!int.TryParse(Console.ReadLine(), out number))
             {
-                collection.Add(new Zdanie(15, 5, 20));
+                Console.WriteLine("Введите целый номер здания.");
+                return;
             }
 
-            Console.WriteLine($"Можно добавить одиннадцатое здание: {collection.Add(new Zdanie(15, 5, 20))}");
+            Zdanie building = buildings[number];
+            if (building == null)
+            {
+                Console.WriteLine("Здание с таким номером не найдено.");
+                return;
+            }
+
+            building.DisplayInfo();
+            building.GetHightFloor();
         }
     }
 }
