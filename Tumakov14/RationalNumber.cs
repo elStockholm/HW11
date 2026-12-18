@@ -2,7 +2,7 @@
 
 namespace HW11
 {
-    [DeveloperInfo("elStockholm", DevelopmentDate = "11.12.2026")]
+    [DeveloperInfo("Александр Москвин", DevelopmentDate = "11.12.2026")]
     public class RationalNumber
     {
         private readonly int numerator;
